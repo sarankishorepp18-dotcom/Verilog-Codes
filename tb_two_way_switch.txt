@@ -1,0 +1,25 @@
+`timescale 1ns/1ps
+
+module two_way_switch_tb;
+
+    reg s1, s2;
+    wire z;
+
+    two_way_switch uut (
+        .s1(s1),
+        .s2(s2),
+        .z(z)
+    );
+
+    initial begin
+        $monitor("Time=%0t | s1=%b s2=%b | z=%b", $time, s1, s2, z);
+
+        s1 = 0; s2 = 0; #10;
+        s1 = 0; s2 = 1; #10;
+        s1 = 1; s2 = 0; #10;
+        s1 = 1; s2 = 1; #10;
+
+        $finish;
+    end
+
+endmodule
